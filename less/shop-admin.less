@@ -1,0 +1,404 @@
+/**
+ * Shop 后台页面样式：订单详情、商品评价、发票与售后工单详情。
+ *
+ * 类名统一使用 .ShopAdmin- 前缀，避免影响系统后台原有样式；
+ * 基础排版（Surface、DataTable、Tag、Form 等）沿用 sitekit-rich.css。
+ */
+
+.ShopAdmin-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.ShopAdmin-headMain {
+    min-width: 0;
+}
+
+.ShopAdmin-headActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ShopAdmin-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0 0;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.ShopAdmin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.ShopAdmin-stat {
+    padding: 14px 16px;
+    border: 1px solid #e5e9f0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.ShopAdmin-statLabel {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.ShopAdmin-statValue {
+    margin-top: 6px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.ShopAdmin-statValue.is-primary {
+    color: #1f8a4c;
+}
+
+.ShopAdmin-statValue.is-warning {
+    color: #b45309;
+}
+
+.ShopAdmin-statValue.is-danger {
+    color: #b91c1c;
+}
+
+.ShopAdmin-steps {
+    display: flex;
+    margin: 0 0 20px;
+    padding: 16px 18px;
+    border: 1px solid #e5e9f0;
+    border-radius: 12px;
+    background: #fff;
+    list-style: none;
+}
+
+.ShopAdmin-step {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    color: #9aa3af;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.ShopAdmin-step:not(:last-child)::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    margin: 0 10px;
+    background: #e5e9f0;
+}
+
+.ShopAdmin-step.is-done {
+    color: #1f8a4c;
+}
+
+.ShopAdmin-step.is-done:not(:last-child)::after {
+    background: #b7e0c8;
+}
+
+.ShopAdmin-step.is-current {
+    color: #111827;
+    font-weight: 600;
+}
+
+.ShopAdmin-stepDot {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #eef1f5;
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ShopAdmin-step.is-done .ShopAdmin-stepDot {
+    background: #1f8a4c;
+    color: #fff;
+}
+
+.ShopAdmin-step.is-current .ShopAdmin-stepDot {
+    background: #111827;
+    color: #fff;
+}
+
+.ShopAdmin-timeline {
+    margin: 0;
+    padding: 0 0 0 8px;
+    list-style: none;
+}
+
+.ShopAdmin-timeline li {
+    position: relative;
+    padding: 0 0 16px 20px;
+    border-left: 1px solid #e5e9f0;
+}
+
+.ShopAdmin-timeline li:last-child {
+    padding-bottom: 0;
+    border-left-color: transparent;
+}
+
+.ShopAdmin-timeline li::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: -5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #cbd5e1;
+}
+
+.ShopAdmin-timeline li:last-child::before {
+    background: #1f8a4c;
+}
+
+.ShopAdmin-timeline time {
+    display: block;
+    margin-bottom: 2px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.ShopAdmin-record {
+    margin-bottom: 12px;
+    padding: 14px 16px;
+    border: 1px solid #e5e9f0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.ShopAdmin-record:last-child {
+    margin-bottom: 0;
+}
+
+.ShopAdmin-recordHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ShopAdmin-recordTitle {
+    font-weight: 600;
+}
+
+.ShopAdmin-recordMeta {
+    margin-top: 4px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.ShopAdmin-chat {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ShopAdmin-chatItem {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    max-width: 88%;
+}
+
+.ShopAdmin-chatItem.is-admin {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.ShopAdmin-chatMeta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.ShopAdmin-chatBubble {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #f3f5f9;
+    line-height: 1.65;
+    white-space: pre-line;
+}
+
+.ShopAdmin-chatItem.is-admin .ShopAdmin-chatBubble {
+    background: #e8f5ee;
+}
+
+.ShopAdmin-productCell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ShopAdmin-stars {
+    color: #f59e0b;
+    font-size: 14px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.ShopAdmin-stars .is-empty {
+    color: #d7dde5;
+}
+
+.ShopAdmin-reviewText {
+    display: -webkit-box;
+    overflow: hidden;
+    line-height: 1.6;
+    white-space: pre-line;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+}
+
+.ShopAdmin-replyBubble {
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #f5f7fa;
+    color: #4b5563;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+.ShopAdmin-replyForm {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ShopAdmin-inlineForm {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 220px;
+}
+
+.ShopAdmin-inlineActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* 表格内的行内操作按钮使用紧凑宽度，避免主题默认 90px 最小宽度导致换行 */
+.ShopAdmin-inlineActions .Button--small {
+    min-width: 0;
+    padding: 0 10px;
+}
+
+.ShopAdmin-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #f3f5f9;
+    color: #4b5563;
+    font-size: 12px;
+}
+
+.ShopAdmin-muted {
+    color: #6b7280;
+}
+
+.ShopAdmin-small {
+    font-size: 12px;
+}
+
+/* 评价/发票表格列宽（系统样式仅提供部分宽度类，这里按需补齐） */
+.ShopAdmin-minw-90 {
+    min-width: 90px;
+}
+
+.ShopAdmin-minw-110 {
+    min-width: 110px;
+}
+
+.ShopAdmin-minw-120 {
+    min-width: 120px;
+}
+
+.ShopAdmin-minw-180 {
+    min-width: 180px;
+}
+
+.ShopAdmin-minw-220 {
+    min-width: 220px;
+}
+
+.ShopAdmin-minw-240 {
+    min-width: 240px;
+}
+
+/* 长订单号在窄屏允许换行，避免被裁切 */
+#shop-order-detail .Prose-title,
+#shop-after-sale-detail .Prose-title,
+#shop-order-detail .ShopAdmin-meta,
+#shop-after-sale-detail .ShopAdmin-meta {
+    overflow-wrap: anywhere;
+}
+
+/* 后台列表与详情中的状态徽章不换行，避免窄列挤压成两行 */
+#shop-order-detail .Tag,
+#shop-review .Tag,
+#shop-invoice .Tag,
+#shop-after-sale-detail .Tag {
+    white-space: nowrap;
+}
+
+.ShopAdmin-num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.ShopAdmin-amount {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.ShopAdmin-address {
+    white-space: pre-line;
+}
+
+.ShopAdmin-sideSticky {
+    position: sticky;
+    top: 20px;
+}
+
+@media (max-width: 900px) {
+    .ShopAdmin-steps {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .ShopAdmin-step:not(:last-child)::after {
+        display: none;
+    }
+
+    .ShopAdmin-sideSticky {
+        position: static;
+    }
+}

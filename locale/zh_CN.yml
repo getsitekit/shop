@@ -1,0 +1,702 @@
+# Sitekit locale: sitekit-shop / default (zh_CN)
+
+sitekit-shop:
+  lib:
+    shop: 商店
+    products: 商品
+    product_categories: 商品分类
+    categories: 分类
+    orders: 订单
+    list_count: '{0} 共 %count% 条|{1} 共 %count% 条|]1,Inf[ 共 %count% 条'
+    list_selected: '{0} 已选 %count% 条|{1} 已选 %count% 条|]1,Inf[ 已选 %count% 条'
+    total_count: 共 %count% 条
+    actions: 操作
+    created_at: 创建时间
+    cart: 购物车
+    checkout: 结算
+    payments: 支付
+    payment: 支付
+    refunds: 退款
+    reports: 报表
+    inventory: 库存流水
+    inventory_sku: SKU
+    inventory_type_label: 变动类型
+    inventory_change: 变动
+    inventory_stock_before: 变动前库存
+    inventory_stock_after: 变动后库存
+    inventory_order: 关联订单
+    inventory_note: 备注
+    inventory_note_adjust: 后台调整库存
+    inventory_note_order_cancelled: 订单取消归还库存
+    inventory_note_refund: 退款归还库存
+    inventory_note_daily_reset: 每日库存重置
+    no_inventory_logs: 暂无库存流水
+    inventory_type:
+      reserve: 下单扣减
+      release: 释放预留
+      deduct: 确认扣减
+      restore: 取消/退款归还
+      adjust: 人工调整
+      daily_reset: 每日重置
+    add_product: 添加商品
+    edit_product: 编辑商品
+    product_saved: 商品已保存
+    products_saved: 商品已保存
+    products_deleted: 商品已删除
+    delete_products: 确定删除选中的商品？
+    category_saved: 分类已保存
+    category_deleted: 分类已删除
+    pricing_label: 计价方式
+    stock_label: 库存模式
+    fulfillment_label: 履约方式
+    product_not_found: 商品不存在
+    category_not_found: 分类不存在
+    title_required: 商品标题不能为空
+    duplicate_slug: 商品别名已存在，请更换标题或别名
+    invalid_status: 商品状态无效
+    category_has_children: 该分类下还有子分类，不能删除
+    category_cannot_be_own_parent: 分类不能以自身为上级
+    invalid_parent_category: 上级分类无效
+    category_parent_creates_loop: 上级分类会形成循环
+    category_taxonomy_missing: 商品分类词表未注册
+    search_products: 搜索商品
+    search_results: 搜索结果
+    search_empty: 没有找到相关商品，换个关键词试试。
+    all_products: 全部商品
+    no_products: 暂无商品
+    store_tagline: 精选好物，产地直发，安心选购。
+    product_count: 共 %count% 件商品
+    price_from: 起
+    product: 商品
+    price: 价格
+    quantity: 数量
+    amount: 金额
+    subtotal: 商品小计
+    add_to_cart: 加入购物车
+    buy_now: 立即购买
+    added_to_cart: 已加入购物车
+    choose_sku: 选择规格
+    in_stock: 有货
+    out_of_stock: 暂时缺货
+    stock_left: 剩余 %count%
+    sku_not_found: 商品规格不存在
+    product_unavailable: 商品已下架
+    insufficient_stock: 库存不足，最多可购买 %available%
+    cart_item_not_found: 购物车商品不存在
+    cart_loading: 正在加载购物车…
+    cart_empty: 购物车还是空的
+    cart_clear: 清空购物车
+    cart_clear_confirm: 确定清空购物车？
+    continue_shopping: 继续购物
+    shipping_at_checkout: 运费将在结算时计算
+    delivery_method:
+      shipping: 快递发货
+      local_delivery: 同城配送
+      pickup: 到店自提
+      digital: 数字发货
+      service: 服务履约
+    delivery_method_label: 配送方式
+    fulfillment_note:
+      digital: 数字商品付款后由商家发放下载链接或授权码，无需物流。
+      service: 服务类订单提交后由商家与您确认服务时间，无需物流。
+    order: 订单
+    order_items: 订单商品
+    amount_summary: 金额汇总
+    order_contact: 联系信息
+    order_timeline: 订单进度
+    order_step_submitted: 提交订单
+    order_step_paid: 支付订单
+    order_step_shipped: 安排发货
+    order_step_completed: 订单完成
+    order_summary: 订单摘要
+    order_created: 订单已创建
+    order_not_found: 订单不存在
+    shipping_fee: 运费
+    discount: 优惠
+    adjustment: 调整
+    total: 应付总额
+    customer_note: 订单备注
+    shipping_address: 收货地址
+    contact_name: 联系人
+    contact_phone: 联系电话
+    contact_email: 电子邮箱
+    delivery_date: 配送日期
+    delivery_slot: 配送时段
+    invoice_title: 发票抬头
+    invoice_tax_no: 税号
+    place_order: 提交订单
+    checkout_loading: 正在准备结算…
+    cart_empty_checkout: 购物车为空，无法结算
+    stock_changed: '%product% 库存不足，请调整数量'
+    login_required: 请先登录后再结算
+    contact_name_required: 请填写联系人
+    contact_phone_required: 请填写联系电话
+    contact_email_invalid: 邮箱格式不正确
+    shipping_address_required: 请填写收货地址
+    shipping_contact_info: 收货信息
+    shipping_contact_hint: 请填写真实姓名与手机号，便于配送联系
+    shipping_region: 所在地区
+    shipping_region_placeholder: 如：广东省 深圳市 南山区
+    shipping_region_required: 请填写所在地区
+    shipping_detail: 详细地址
+    shipping_detail_placeholder: 街道、门牌号、楼栋与房间号
+    shipping_detail_hint: 请尽量填写详细，配送员会电话联系您
+    shipping_detail_required: 请填写详细地址
+    contact_email_hint: 用于接收订单通知，选填
+    delivery_method_hint:
+      shipping: 快递配送到家
+      local_delivery: 同城配送上门
+      pickup: 到店自提，免运费
+      digital: 付款后自动发放
+      service: 商家与您预约服务时间
+    payment_info_hint: 提交订单后进入支付流程
+    invoice_and_note: 发票与备注
+    checkout_step_cart: 购物车
+    checkout_step_info: 填写订单
+    checkout_step_payment: 完成支付
+    checkout_secure_hint: 订单信息仅用于本次交易，请放心填写
+    item_count: 共 %count% 件
+    status:
+      draft: 草稿
+      published: 已上架
+      archived: 已下架
+    product_type_label: 商品类型
+    product_type:
+      physical: 实体商品
+      virtual: 数字商品
+      service: 服务
+    pricing_mode:
+      fixed: 固定价
+      weight: 按重量
+      tiered: 阶梯价
+    stock_mode:
+      finite: 有限库存
+      daily: 每日库存
+      unlimited: 不限库存
+      preorder: 预售
+    fulfillment:
+      shipping: 快递发货
+      local_delivery: 同城配送
+      pickup: 到店自提
+      digital: 数字发货
+      service: 服务履约
+    order_status:
+      pending_payment: 待支付
+      paid: 已支付
+      processing: 处理中
+      shipped: 已发货
+      completed: 已完成
+      cancelled: 已取消
+      refund_pending: 退款处理中
+      refunded: 已退款
+      partially_refunded: 部分退款
+    payment_method:
+      bank_transfer: 银行转账
+      wechat_transfer: 微信转账
+      cod: 货到付款
+      online: 在线支付
+    payment_method_hint:
+      bank_transfer: 按页面提示转账，商家确认后发货
+      wechat_transfer: 联系商家使用微信转账
+      cod: 收货时向配送员付款
+      online: 支持支付宝在线支付，推荐使用
+    payment_method_label: 支付方式
+    payment_loading: 正在加载支付信息…
+    payment_summary: 支付信息
+    order_status_label: 订单状态
+    paid_amount: 已收款
+    refunded_amount: 已退款
+    payment_amount_due: 待支付金额
+    payment_transfer_info: 收款信息
+    payment_bank_account_name: 收款户名
+    payment_bank_name: 开户银行
+    payment_bank_account_no: 银行账号
+    payment_wechat_account: 微信收款账号
+    payment_info_missing: 收款信息暂未配置，请联系商家
+    payment_upload_voucher: 上传支付凭证
+    payment_voucher_hint: 支持 JPG / PNG / WebP / PDF，文件不超过 5MB
+    payment_submit_voucher: 上传凭证
+    payment_uploading: 正在上传…
+    payment_voucher_view: 查看凭证
+    payment_records: 支付记录
+    payment_paid_note: 该订单已完成支付
+    cod_payment_note: 货到付款订单在收货时付款，无需上传凭证
+    back_to_order: 返回订单详情
+    go_to_payment: 去支付
+    payment_confirmed: 已确认收款
+    payment_voucher_uploaded: 支付凭证已上传
+    online_payment: 在线支付
+    online_payment_hint: 支付成功后订单会自动更新，无需上传凭证。
+    online_payment_failed: 在线支付发起失败，请稍后重试
+    online_payment_confirmed: 在线支付已确认
+    online_payment_unavailable: 当前订单不支持在线支付
+    online_test_mode: 当前为测试支付通道，不会产生真实扣款。
+    online_test_disabled: 测试支付通道已关闭
+    pay_now: 立即支付
+    payment_processing: 正在处理…
+    voucher_not_supported: 在线支付无需上传凭证
+    test_payment: 测试支付
+    test_mode: 测试模式
+    test_payment_hint: 这是模拟支付页，点击下方按钮即视为支付成功。
+    test_payment_confirm: 模拟支付成功
+    alipay_not_configured: 支付宝尚未配置，请联系管理员
+    alipay_invalid_signature: 支付宝回调签名校验失败
+    alipay_app_mismatch: 支付宝回调应用不匹配
+    alipay_sign_failed: 支付宝请求签名失败
+    order_cancelled_timeout: 订单超时未支付，已自动取消
+    payment_status:
+      pending: 待确认
+      confirmed: 已确认
+      failed: 失败
+      refunded: 已退款
+    invalid_transition: 不允许从「%from%」变更为「%to%」
+    order_not_payable: 当前订单状态不可收款
+    order_already_paid: 该订单已收款完成
+    invalid_payment_amount: 收款金额无效
+    payment_amount_exceeds: 收款金额超过待收金额
+    payment_provider_unsupported: 不支持的支付渠道
+    manual_refund_note: 线下支付退款需人工处理
+    cod_no_voucher: 货到付款订单无需上传凭证
+    voucher_required: 请选择支付凭证文件
+    voucher_invalid: 支付凭证格式不正确
+    voucher_upload_failed: 支付凭证上传失败
+    webhook_not_supported: 在线支付（%provider%）暂未开通
+    order_no: 订单号
+    back_to_orders: 返回订单列表
+    print: 打印
+    picking_slip: 拣货单
+    print_picking_slip: 打印拣货单
+    shipping_info: 物流信息
+    tracking_company: 物流公司
+    tracking_no: 物流单号
+    tracking_company_required: 请填写物流公司
+    tracking_company_invalid: 请选择有效的物流公司
+    select_courier: 请选择物流公司
+    tracking_no_required: 请填写物流单号
+    order_not_shippable: 当前订单状态不可发货
+    shipped_message: 已发货：%company% %no%
+    shipped_success: 订单已发货
+    completed_success: 订单已完成
+    complete_order: 完成订单
+    complete_order_hint: 客户收货后可标记订单完成，完成后客户即可评价。
+    order_not_completable: 只有已发货订单可以标记完成
+    order_cannot_cancel: 当前订单不可取消（已支付或已发货请先退款）
+    order_cancelled: 订单已取消
+    cancelled_success: 订单已取消
+    cancel_order: 取消订单
+    cancel_order_hint: 取消后将恢复订单商品库存，操作不可撤销。
+    cancel_reason: 取消原因
+    confirm_payment: 确认收款
+    confirm_payment_hint: 线下收款确认后计入已收款金额。
+    transaction_no: 交易流水号
+    note: 备注
+    ship_order: 发货
+    ship_order_hint: 选择物流公司并填写单号后，订单将转为「已发货」。
+    create_refund: 发起退款
+    refund_hint: 线下支付由人工退款，请在退款后如实记录金额与原因。
+    refund_amount: 退款金额
+    refund_reason: 退款原因
+    refund_voucher: 退款凭证
+    refund_reason_required: 请填写退款原因
+    invalid_refund_amount: 退款金额无效
+    refund_amount_exceeds: 退款金额超过可退余额
+    order_not_refundable: 当前订单没有可退金额
+    refund_completed: '退款 %amount% 元：%reason%'
+    refund_created: 退款已完成
+    refund_status:
+      pending: 待处理
+      approved: 已批准
+      completed: 已完成
+      rejected: 已拒绝
+    refund_requested: '客户申请退款：%reason%'
+    refund_request_pending: 该订单已有待处理的退款申请
+    refund_reject: 驳回退款
+    refund_reject_reason: 驳回原因
+    refund_reject_reason_required: 请填写驳回原因
+    refund_rejected_completed: '退款申请已驳回：%reason%'
+    refund_reject_not_pending: 该退款申请当前不可驳回
+    refund_via_alipay_failed: '支付宝退款失败：%message%'
+    alipay_refund_request_failed: 请求支付宝网关失败或返回异常
+    test_refund_completed: 测试通道退款已完成
+    settings: 商店设置
+    settings_saved: 设置已保存
+    settings_save_failed: 设置保存失败，请检查 config.php 是否可写
+    settings_file_missing: 站点配置文件不存在，无法保存设置
+    settings_sections:
+      store: 店铺信息
+      checkout: 交易设置
+      payment: 在线支付
+      notifications: 通知开关
+      review: 评价与售后
+      profile: 生鲜设置
+    settings_currency_shipping: 货币与运费
+    settings_checkout_rules: 交易规则
+    settings_methods: 支付与配送方式
+    settings_alipay: 支付宝参数
+    settings_alipay_hint: 在支付宝开放平台创建应用后，将应用私钥与支付宝公钥粘贴到此处。
+    settings_after_sale: 售后设置
+    alipay_credentials_missing: 请填写支付宝 App ID、应用私钥与公钥，否则在线支付不可用。
+    unsaved_changes: 有未保存的更改
+    store_name: 店铺名称
+    store_phone: 联系电话
+    store_email: 通知邮箱
+    store_email_hint: 后台通知邮件的接收地址
+    currency: 结算货币
+    yuan_hint: 单位：元
+    free_shipping_threshold: 满额免运费
+    free_shipping_hint: 0 表示不启用满额免运费
+    payment_timeout: 未支付超时（分钟）
+    payment_timeout_hint: 超时后由定时任务自动取消并释放库存
+    require_login: 结算需登录
+    require_login_hint: 开启后游客不能提交订单
+    payment_methods: 可用支付方式
+    delivery_methods: 可用配送方式
+    payment_provider: 在线支付渠道
+    provider:
+      alipay: 支付宝
+      test: 测试通道
+    alipay_app_id: 支付宝 App ID
+    alipay_private_key: 应用私钥
+    alipay_public_key: 支付宝公钥
+    alipay_gateway: 网关地址
+    alipay_timeout_express: 支付超时
+    alipay_timeout_hint: 支付宝参数，如 30m、1h
+    notify_url: 异步回调地址
+    return_url: 同步返回地址
+    callback_url_hint: 留空则按当前站点域名自动生成
+    test_channel: 测试支付通道
+    test_channel_hint: 仅开发/演示使用，生产环境请关闭
+    notifications_hint: 关闭后对应事件不再发送通知。
+    notification_settings:
+      admin_new_order: 新订单通知管理员
+      customer_paid: 付款成功通知客户
+      customer_shipped: 发货通知客户
+      customer_refunded: 退款通知客户
+      admin_new_review: 新评价通知管理员
+      customer_review_moderated: 评价审核结果通知客户
+      customer_review_replied: 商家回复评价通知客户
+      admin_new_invoice: 新发票申请通知管理员
+      customer_invoice_issued: 发票已开具通知客户
+      customer_invoice_rejected: 发票驳回通知客户
+      admin_new_after_sale: 新售后通知管理员
+      customer_after_sale_replied: 商家回复售后通知客户
+      admin_after_sale_replied: 客户回复售后通知管理员
+      customer_after_sale_updated: 售后状态更新通知客户
+    review_pending: 评价需审核
+    review_pending_hint: 新评价默认待审核，通过后公开展示
+    after_sale_days: 售后申请窗口（天）
+    after_sale_days_hint: 自下单起计算，0 表示不限制
+    profile_hint: 生鲜商品相关展示与库存设置。
+    profile:
+      weight_pricing: 展示商品重量
+      daily_stock: 启用每日库存
+      delivery_slots: 启用配送时段
+      weight_adjustment: 启用重量改价
+      cold_chain_note: 展示冷链提示
+    voucher_uploaded: 凭证已上传
+    no_orders_found: 暂无订单
+    all_statuses: 全部状态
+    all_payment_methods: 全部支付方式
+    filter_to: 结束日期
+    filter_reset: 重置筛选
+    export_orders: 导出 CSV
+    dashboard:
+      today: 今日经营
+      todo: 待办事项
+      total: 累计数据
+      today_orders: 今日订单
+      today_sales: 今日销售额
+      pending_payment: 待收款订单
+      outstanding: 待收金额
+      pending_shipment: 待发货订单
+      refund_pending: 退款处理中
+      refunded_total: 累计退款
+      total_orders: 累计订单
+      total_sales: 累计销售额
+    export:
+      order_no: 订单号
+      status: 订单状态
+      payment_method: 支付方式
+      created: 下单时间
+      contact_name: 联系人
+      contact_phone: 联系电话
+      contact_email: 邮箱
+      shipping_address: 收货地址
+      delivery_method: 配送方式
+      delivery_date: 配送日期
+      delivery_slot: 配送时段
+      subtotal: 商品小计
+      shipping_fee: 运费
+      discount: 优惠
+      adjustment: 调整
+      total: 应付总额
+      paid_amount: 已收款
+      refunded_amount: 已退款
+      tracking_company: 物流公司
+      tracking_no: 物流单号
+      shipped_at: 发货时间
+      customer_note: 订单备注
+    unit:
+      piece: 份
+      jin: 斤
+      kg: 千克
+      box: 箱
+    product_index:
+      no_products_found: 暂无商品
+      price: 价格
+      stock: 库存
+      sku_count: SKU 数量
+      updated: 更新时间
+      published: 已上架
+      unpublished: 已下架
+    product_edit:
+      basic: 基本信息
+      publish_settings: 发布设置
+      images: 图片
+      pricing: 价格与库存
+      skus: SKU
+      seo: SEO
+      add_sku: 添加 SKU
+      remove_sku: 删除
+      sku_code: 编码
+      sku_title: 规格名称
+      unit: 单位
+      weight: 单份重量（克）
+      daily_quota: 每日库存额度
+      daily_remaining: 今日剩余 %count%
+      compare_price: 划线价
+      cost_price: 成本价
+      cover: 商品主图
+      gallery: 商品图集
+      gallery_hint: 商品详情页会按顺序展示图集，主图会自动排在第一位。
+      add_gallery: 添加图集图片
+      detail_images: 详情图片
+      detail_images_hint: 展示在「详细介绍」选项卡中，按顺序纵向排列，适合放长图或图文说明。
+      add_detail_image: 添加详情图片
+      remove_image: 移除
+      og_image: 分享图
+      subtitle: 副标题
+      summary: 简介
+      content: 详情
+      priority: 排序
+      no_sku: 尚未添加 SKU
+    category:
+      add: 添加分类
+      edit: 编辑分类
+      title: 分类名称
+      slug: 别名
+      description: 描述
+      parent: 上级分类
+      position: 排序
+      none: 无
+      no_categories: 暂无分类
+      delete_confirm: 确定删除该分类？
+    reviews: 商品评价
+    review_products: 评价商品
+    review_status:
+      pending: 待审核
+      approved: 已通过
+      rejected: 已驳回
+    review_author: 评价用户
+    review_rating: 评分
+    review_content: 评价内容
+    review_search: 搜索评价内容
+    review_all_ratings: 全部评分
+    review_filter: 筛选
+    review_actions: 操作
+    review_approve: 通过
+    review_reject: 驳回
+    review_reply: 商家回复
+    review_reply_submit: 回复
+    review_reply_edit: 修改回复
+    review_reply_empty: 未回复
+    review_anonymous: 匿名用户
+    review_updated: 评价已更新
+    review_order_not_completed: 订单完成后才能评价
+    review_item_not_found: 订单商品不存在
+    review_already_submitted: 该商品已评价，请勿重复提交
+    review_reply_required: 请填写回复内容
+    review_invalid_action: 无效的审核操作
+    average_rating: 平均评分
+    review_count: '%count% 条评价'
+    no_reviews: 暂无评价
+    merchant_reply: 商家回复
+    product_detail: 详细介绍
+    product_detail_empty: 暂无详细介绍
+    product_image: 商品图片 %index%
+    product_order: 商品 / 订单号
+    invoice_info: 发票信息
+    invoices: 发票
+    invoice: 发票
+    invoice_type_label: 发票类型
+    invoice_type:
+      personal: 个人
+      company: 企业
+    invoice_status_label: 发票状态
+    invoice_status:
+      pending: 待开票
+      issued: 已开票
+      rejected: 已驳回
+    invoice_email: 发票邮箱
+    invoice_no: 发票号码
+    invoice_search: 搜索抬头、税号或发票号
+    invoice_issue: 登记开票
+    invoice_reject: 驳回
+    invoice_issued: 发票已登记
+    invoice_done: 已开票
+    invoice_process: 处理
+    invoice_rejected: 发票已驳回
+    invoice_tax_no_required: 企业发票请填写税号
+    invoice_email_required: 请填写接收发票的邮箱
+    invoice_email_invalid: 发票邮箱格式不正确
+    invoice_no_required: 请填写发票号码
+    invoice_already_issued: 该发票已登记开票
+    invoice_not_found: 发票记录不存在
+    no_invoices: 暂无发票申请
+    reject_reason: 驳回原因
+    after_sales: 售后工单
+    after_sale: 售后工单
+    after_sale_ticket_no: 工单号
+    after_sale_type_label: 售后类型
+    after_sale_type:
+      refund: 仅退款
+      return: 退货退款
+      exchange: 换货
+      other: 其他
+    after_sale_status:
+      pending: 待处理
+      processing: 处理中
+      resolved: 已解决
+      closed: 已关闭
+    after_sale_item: 相关商品
+    after_sale_whole_order: 整单
+    after_sale_reason: 售后原因
+    after_sale_description: 问题描述
+    after_sale_resolution: 处理结果
+    after_sale_messages: 沟通记录
+    after_sale_from_admin: 商家
+    after_sale_from_customer: 客户
+    after_sale_search: 搜索工单号、原因或描述
+    after_sale_reply: 回复客户
+    after_sale_update_status: 更新工单状态
+    after_sale_save_status: 保存状态
+    after_sale_refund_hint: 可从工单直接发起退款，可退余额
+    after_sale_message_sent: 回复已发送
+    after_sale_updated: 工单已更新
+    after_sale_info: 工单信息
+    after_sale_handled_at: 处理时间
+    after_sale_refunded: 退款已发起
+    no_after_sales: 暂无售后工单
+    after_sale_not_found: 售后工单不存在
+    after_sale_not_available: 当前订单不支持申请售后
+    after_sale_reason_required: 请填写售后原因
+    after_sale_item_not_found: 订单商品不存在
+    after_sale_message_required: 请填写消息内容
+    after_sale_closed: 工单已关闭，不能继续回复
+    after_sale_invalid_status: 无效的工单状态
+    after_sale_invalid_transition: 不允许的工单状态流转
+    after_sale_closed_note: 工单已关闭
+    after_sale_not_refundable: 当前工单不可发起退款
+    after_sale_refunded_note: '已退款，退款单号 %no%'
+    back_to_after_sales: 返回售后列表
+    all_types: 全部类型
+  admin:
+    permissions:
+      manage_products: 管理商品
+      manage_products_description: 创建、编辑、上下架商品与 SKU
+      manage_categories: 管理商品分类
+      manage_categories_description: 创建、编辑和删除商品分类
+      manage_orders: 管理订单
+      manage_orders_description: 查看订单、确认收款、发货、取消与退款
+      export_reports: 导出对账报表
+      export_reports_description: 按筛选条件导出订单 CSV
+      manage_reviews: 管理商品评价
+      manage_reviews_description: 审核评价、驳回与商家回复
+      manage_invoices: 管理发票
+      manage_invoices_description: 查看发票申请、登记开票与驳回
+      manage_after_sales: 管理售后工单
+      manage_after_sales_description: 处理售后工单、消息与发起退款
+  dashboard:
+    widget_title: 商店概览
+    today_orders: 今日订单
+    today_sales: 今日销售额
+    pending_payment: 待付款
+    pending_shipment: 待发货
+    refund_pending: 待退款
+    total_sales: 累计销售额
+    view_report: 查看报表
+    load_failed: 商店数据加载失败
+  notification:
+    new_order: 新订单
+    new_order_title: 新订单提醒
+    new_order_body: '订单 %order_no% 已创建，应付 %total% 元，联系人 %contact%。'
+    paid: 支付确认
+    paid_title: 支付已确认
+    paid_body: '订单 %order_no% 已确认收款 %total% 元，我们会尽快处理。'
+    shipped: 订单发货
+    shipped_title: 订单已发货
+    shipped_body: '订单 %order_no% 已发货：%company% %no%。'
+    refunded: 订单退款
+    refunded_title: 退款已完成
+    refunded_body: '订单 %order_no% 已退款 %amount% 元。'
+    review_created: 新评价
+    review_created_title: 新评价提醒
+    review_created_body: '订单 %order_no% 收到 %rating% 星评价（%author%）。'
+    review_moderated: 评价审核结果
+    review_moderated_title: 评价审核结果
+    review_moderated_body: '您对订单 %order_no% 的评价审核结果：%status%。'
+    review_replied: 评价回复
+    review_replied_title: 商家回复了您的评价
+    review_replied_body: '商家已回复您对订单 %order_no% 的评价：%reply%'
+    invoice_created: 新发票申请
+    invoice_created_title: 新发票申请
+    invoice_created_body: '订单 %order_no% 收到发票申请：%title%（%amount% 元）。'
+    invoice_issued: 发票已开具
+    invoice_issued_title: 发票已开具
+    invoice_issued_body: '订单 %order_no% 的发票已开具，发票号码：%invoice_no%。'
+    invoice_rejected: 发票被驳回
+    invoice_rejected_title: 发票申请被驳回
+    invoice_rejected_body: '订单 %order_no% 的发票申请未通过：%note%'
+    invoice_rejected_no_note: 未提供原因
+    after_sale_created: 新售后工单
+    after_sale_created_title: 新售后工单
+    after_sale_created_body: '订单 %order_no% 有新的售后工单 %ticket_no%：%reason%'
+    after_sale_replied: 售后工单回复
+    after_sale_replied_by_admin_title: 售后工单有新的商家回复
+    after_sale_replied_by_admin_body: '售后工单 %ticket_no% 有新的商家回复。'
+    after_sale_replied_by_customer_title: 客户回复了售后工单
+    after_sale_replied_by_customer_body: '订单 %order_no% 的售后工单 %ticket_no% 有新的客户回复。'
+    after_sale_updated: 售后状态更新
+    after_sale_updated_title: 售后工单状态更新
+    after_sale_updated_body: '售后工单 %ticket_no% 状态更新为「%status%」。'
+  user_center:
+    my_orders: 我的订单
+    order: 订单
+    no_orders: 暂无订单
+    view: 查看
+    status: 状态
+    date: 下单时间
+    refund_no: 退款单号
+    request_refund: 申请退款
+    request_refund_hint: 提交后由商家审核并人工退款，审核期间订单状态为「退款处理中」。
+    submit_refund: 提交退款申请
+    refund_requested_success: 退款申请已提交，请等待商家处理。
+    refund_request_invalid: 退款申请未提交：请填写原因或该订单当前不可申请退款。
+    after_sales: 我的售后
+    after_sale: 售后工单
+    no_after_sales: 暂无售后工单
+    after_sale_created: 售后申请已提交，我们会尽快处理。
+    review_submitted: 评价已提交，审核通过后将公开展示。
+    review_invalid: 评价未提交：仅已完成订单可评价，或该商品已评价。
+    review_hint: 请选择评分并填写评价内容，提交后由商家审核。
+    submit_review: 提交评价
+    after_sale_submitted: 售后申请已提交。
+    after_sale_invalid: 售后申请未提交：请填写原因或当前订单不支持申请。
+    apply_after_sale: 申请售后
+    apply_after_sale_hint: 可选择整单或单个商品提交售后工单，我们会尽快与您沟通。
+    submit_after_sale: 提交售后申请
+    no_messages: 暂无消息
+    reply_after_sale: 回复工单
+    send_message: 发送消息
+    back_to_after_sales: 返回售后列表
+    message_sent: 消息已发送

@@ -1,0 +1,877 @@
+/**
+ * Shop 扩展前台样式。
+ *
+ * 列表页以图片卡片为主，详情页采用「图片 + 信息」双栏结构；
+ * 购物车、结算、订单与支付页统一为居中的阅读宽度。
+ */
+
+.Shop {
+    --shop-primary: #1f8a4c;
+    --shop-primary-soft: #e8f5ee;
+    --shop-price: #d9480f;
+    --shop-ink: #1f2937;
+    --shop-muted: #6b7280;
+    --shop-border: #e5e9f0;
+    --shop-bg: #f7f8fa;
+    --shop-radius: 16px;
+    --shop-shadow: 0 10px 30px rgba(16, 24, 40, 0.07);
+
+    color: var(--shop-ink);
+}
+
+.Shop a {
+    text-decoration: none;
+}
+
+/* ========================================================================
+   列表页
+   ========================================================================== */
+
+.Shop-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 0 20px;
+    border-bottom: 1px solid var(--shop-border);
+}
+
+.Shop-heroTitle {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+.Shop-heroText {
+    margin: 8px 0 0;
+    color: var(--shop-muted);
+    font-size: 15px;
+}
+
+.Shop-heroCount {
+    flex: none;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--shop-primary-soft);
+    color: var(--shop-primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.Shop-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 22px 0 24px;
+}
+
+.Shop-search {
+    display: flex;
+    flex: 1 1 320px;
+    max-width: 440px;
+    gap: 8px;
+}
+
+.Shop-search .Form-control {
+    flex: 1;
+}
+
+.Shop-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.Shop-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border: 1px solid var(--shop-border);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--shop-muted);
+    font-size: 13px;
+    line-height: 1.2;
+    transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.Shop-chip:hover {
+    border-color: var(--shop-primary);
+    color: var(--shop-primary);
+}
+
+.Shop-chip.is-active {
+    border-color: var(--shop-primary);
+    background: var(--shop-primary);
+    color: #fff;
+}
+
+.ShopGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0 0 32px;
+}
+
+@media (min-width: 768px) {
+    .ShopGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1100px) {
+    .ShopGrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.ShopCard {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--shop-border);
+    border-radius: var(--shop-radius);
+    background: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ShopCard:hover {
+    transform: translateY(-3px);
+    border-color: #d6dfea;
+    box-shadow: var(--shop-shadow);
+}
+
+.ShopCard-media {
+    display: block;
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--shop-bg);
+}
+
+.ShopCard-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.ShopCard:hover .ShopCard-media img {
+    transform: scale(1.04);
+}
+
+.ShopCard-placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #eef2f7, #dfe6ee);
+}
+
+.ShopCard-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px 16px;
+}
+
+.ShopCard-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.ShopCard-title a {
+    color: var(--shop-ink);
+}
+
+.ShopCard-title a:hover {
+    color: var(--shop-primary);
+}
+
+.ShopCard-subtitle {
+    margin: 0;
+    color: var(--shop-muted);
+    font-size: 13px;
+}
+
+.ShopCard-summary {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: var(--shop-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.ShopCard-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.ShopCard-price {
+    color: var(--shop-price);
+    font-size: 19px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.ShopCard-price small {
+    margin-left: 2px;
+    color: var(--shop-muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.ShopCard-stock {
+    flex: none;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--shop-primary-soft);
+    color: var(--shop-primary);
+    font-size: 12px;
+}
+
+.ShopCard-stock.is-out {
+    background: #f3f4f6;
+    color: var(--shop-muted);
+}
+
+.Shop-empty {
+    padding: 56px 24px;
+    border: 1px dashed var(--shop-border);
+    border-radius: var(--shop-radius);
+    background: var(--shop-bg);
+    text-align: center;
+}
+
+.Shop-empty p {
+    margin: 0;
+    color: var(--shop-muted);
+}
+
+/* ========================================================================
+   商品详情
+   ========================================================================== */
+
+.Shop-product {
+    padding-top: 20px;
+}
+
+.Shop-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    color: var(--shop-muted);
+    font-size: 13px;
+}
+
+.Shop-breadcrumb a {
+    color: var(--shop-muted);
+}
+
+.Shop-breadcrumb a:hover {
+    color: var(--shop-primary);
+}
+
+.Shop-productGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+}
+
+@media (min-width: 768px) {
+    .Shop-productGrid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+    }
+}
+
+.Shop-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.Shop-galleryMain {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 1px solid var(--shop-border);
+    border-radius: var(--shop-radius);
+    background: var(--shop-bg);
+}
+
+.Shop-galleryMain img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.Shop-galleryThumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.Shop-galleryThumb {
+    width: 76px;
+    height: 76px;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.Shop-galleryThumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.Shop-galleryThumb.is-active {
+    border-color: var(--shop-primary);
+}
+
+.Shop-productTitle {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.25;
+}
+
+.Shop-productSubtitle {
+    margin: 8px 0 0;
+    color: var(--shop-muted);
+}
+
+.Shop-productTerms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.Shop-productTerms a {
+    display: inline-flex;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--shop-primary-soft);
+    color: var(--shop-primary);
+    font-size: 12px;
+}
+
+.Shop-productBuy {
+    margin: 22px 0;
+    padding: 20px;
+    border: 1px solid var(--shop-border);
+    border-radius: var(--shop-radius);
+    background: #fff;
+}
+
+.Shop-tabs {
+    margin-top: 32px;
+    border-top: 1px solid var(--shop-border);
+}
+
+.Shop-tabBar {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--shop-border);
+}
+
+.Shop-tab {
+    margin-bottom: -1px;
+    padding: 13px 18px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--shop-muted);
+    font-size: 15px;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.Shop-tab:hover {
+    color: var(--shop-ink);
+}
+
+.Shop-tab.is-active {
+    border-bottom-color: var(--shop-primary);
+    color: var(--shop-primary);
+    font-weight: 600;
+}
+
+.Shop-tabCount {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    margin-left: 4px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--shop-primary-soft);
+    color: var(--shop-primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.Shop-tabPanel {
+    padding: 22px 0;
+}
+
+.Shop-tabs.is-enhanced .Shop-tabPanel:not(.is-active) {
+    display: none;
+}
+
+.Shop-detailContent {
+    line-height: 1.8;
+}
+
+.Shop-detailContent img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.Shop-detailContent p {
+    margin: 0 0 14px;
+}
+
+.Shop-detailContent h2,
+.Shop-detailContent h3 {
+    margin: 24px 0 12px;
+    font-size: 19px;
+}
+
+.Shop-detailImages {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.Shop-detailImages img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+/* 商品购买组件 */
+.ShopBuy-price {
+    margin: 0 0 6px;
+    color: var(--shop-price);
+    font-size: 28px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.ShopBuy-price del {
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.ShopBuy-quantity {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ShopBuy-quantityInput {
+    width: 72px;
+    text-align: center;
+}
+
+/* 评价 */
+.Shop-reviews {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--shop-border);
+}
+
+.Shop-reviews h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+
+.ShopReview {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--shop-border);
+}
+
+.ShopReview:last-child {
+    border-bottom: 0;
+}
+
+.ShopReview-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.ShopReview-stars {
+    color: #f59e0b;
+    letter-spacing: 1px;
+}
+
+.ShopReview-date {
+    color: var(--shop-muted);
+    font-size: 12px;
+}
+
+.ShopReview-content {
+    margin: 6px 0 0;
+}
+
+.ShopReview-reply {
+    margin: 8px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--shop-bg);
+    color: var(--shop-muted);
+    font-size: 13px;
+}
+
+.ShopReview-empty {
+    color: var(--shop-muted);
+}
+
+/* ========================================================================
+   购物车 / 结算 / 订单 / 支付
+   ========================================================================== */
+
+.Shop-page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 28px 0;
+}
+
+.Shop-page--wide {
+    max-width: 1120px;
+}
+
+/* 结算页 */
+.ShopCheckout-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+    color: var(--shop-muted);
+    font-size: 14px;
+}
+
+.ShopCheckout-steps li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ShopCheckout-steps li + li::before {
+    content: '→';
+    margin-right: 6px;
+    color: var(--shop-border);
+}
+
+.ShopCheckout-steps li > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--shop-bg);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ShopCheckout-steps li.is-done > span {
+    background: var(--shop-primary-soft);
+    color: var(--shop-primary);
+}
+
+.ShopCheckout-steps li.is-active {
+    color: var(--shop-primary);
+    font-weight: 600;
+}
+
+.ShopCheckout-steps li.is-active > span {
+    background: var(--shop-primary);
+    color: #fff;
+}
+
+.ShopCheckout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 24px;
+    align-items: start;
+}
+
+.ShopCheckout-section {
+    margin-bottom: 20px;
+    padding: 22px 24px;
+    border: 1px solid var(--shop-border);
+    border-radius: var(--shop-radius);
+    background: #fff;
+    box-shadow: var(--shop-shadow);
+}
+
+.ShopCheckout-section:last-child {
+    margin-bottom: 0;
+}
+
+.ShopCheckout-head h2 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.ShopCheckout-head p {
+    margin: 6px 0 18px;
+    color: var(--shop-muted);
+    font-size: 13px;
+}
+
+.ShopCheckout-head + .Field {
+    margin-top: 0;
+}
+
+.ShopCheckout-grid2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+}
+
+.ShopCheckout-fieldHint {
+    margin: 6px 0 0;
+    color: var(--shop-muted);
+    font-size: 12px;
+}
+
+.ShopCheckout-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.ShopCheckout-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 13px 16px 13px 42px;
+    border: 1px solid var(--shop-border);
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ShopCheckout-option:hover {
+    border-color: var(--shop-primary);
+}
+
+.ShopCheckout-option input {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    margin: 0;
+}
+
+.ShopCheckout-option.is-selected {
+    border-color: var(--shop-primary);
+    box-shadow: 0 0 0 2px var(--shop-primary-soft);
+}
+
+.ShopCheckout-optionTitle {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ShopCheckout-optionHint {
+    color: var(--shop-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ShopCheckout-alert {
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+.ShopCheckout-aside {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+}
+
+.ShopCheckout-summary {
+    padding: 20px;
+    border: 1px solid var(--shop-border);
+    border-radius: var(--shop-radius);
+    background: #fff;
+    box-shadow: var(--shop-shadow);
+}
+
+.ShopCheckout-summaryHead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.ShopCheckout-summaryHead h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.ShopCheckout-count {
+    color: var(--shop-muted);
+    font-size: 13px;
+}
+
+.ShopCheckout-items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-height: 280px;
+    overflow: auto;
+}
+
+.ShopCheckout-item {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--shop-border);
+}
+
+.ShopCheckout-item:last-child {
+    border-bottom: 0;
+}
+
+.ShopCheckout-thumb {
+    display: block;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: var(--shop-bg);
+    object-fit: cover;
+}
+
+.ShopCheckout-itemTitle {
+    display: block;
+    color: var(--shop-ink);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.ShopCheckout-itemMeta {
+    margin-top: 2px;
+    color: var(--shop-muted);
+    font-size: 12px;
+}
+
+.ShopCheckout-itemAmount {
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.ShopCheckout-totals {
+    margin: 14px 0 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--shop-border);
+}
+
+.ShopCheckout-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+    color: var(--shop-muted);
+    font-size: 14px;
+}
+
+.ShopCheckout-row dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.ShopCheckout-row--total {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--shop-border);
+    color: var(--shop-ink);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.ShopCheckout-row--total strong {
+    color: var(--shop-price);
+    font-size: 22px;
+}
+
+.ShopCheckout-submit {
+    width: 100%;
+}
+
+.ShopCheckout-safe {
+    margin: 10px 0 0;
+    color: var(--shop-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .ShopCheckout-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ShopCheckout-aside {
+        position: static;
+    }
+
+    .ShopCheckout-grid2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ShopCheckout-section {
+        padding: 18px;
+    }
+}
+
+.Shop-page > .Prose-header:first-child {
+    margin-top: 0;
+}

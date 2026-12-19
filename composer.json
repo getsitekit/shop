@@ -1,0 +1,361 @@
+{
+    "name": "sitekit/shop",
+    "type": "sitekit-extension",
+    "version": "0.1.4",
+    "title": "Shop",
+    "description": "单商户 B2C 商店扩展：商品、购物车、结算、订单、线下支付、退款、评价、发票与售后工单。",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Sitekit Team",
+            "email": "info@sitekit.cn",
+            "homepage": "http://sitekit.cn"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Sitekit\\Shop\\": "src/"
+        }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
+    "extra": {
+        "sitekit": {
+            "title": "Shop",
+            "api": 7,
+            "dependencies": [],
+            "category": "commerce",
+            "assets": {
+                "js/dist/js": "shop/js",
+                "js/dist/css": "shop/css"
+            },
+            "capabilities": {
+                "provide": {
+                    "lifecycle/1": {
+                        "class": "Sitekit\\Shop\\Lifecycle",
+                        "upgrades": ["0.1.2"]
+                    },
+                    "db.migration/1": {
+                        "paths": ["migrations"]
+                    },
+                    "http.middleware/1": [
+                        {
+                            "area": "global",
+                            "class": "Sitekit\\Shop\\Middleware\\OrderTokenSecurityMiddleware",
+                            "priority": 150
+                        }
+                    ],
+                    "content.type/1": {
+                        "nodes": {
+                            "shop": {
+                                "label": "sitekit-shop.lib.shop",
+                                "controller": "Sitekit\\Shop\\Controller\\ShopSiteController",
+                                "protected": true,
+                                "slug": "shop"
+                            }
+                        }
+                    },
+                    "search.driver/2": {
+                        "searchers": {"shop_product": "Sitekit\\Shop\\Search\\ProductSearcher"},
+                        "labels": {"shop_product": "sitekit-shop.lib.products"},
+                        "fulltext": {"shop_product": "Sitekit\\Shop\\Search\\ProductFulltextFilter"},
+                        "filters": {
+                            "shop_product": {
+                                "category": "Sitekit\\Shop\\Search\\CategoryFilter",
+                                "price": "Sitekit\\Shop\\Search\\PriceFilter",
+                                "available": "Sitekit\\Shop\\Search\\AvailableFilter"
+                            }
+                        }
+                    },
+                    "http.controller/1": {
+                        "controllers": [
+                            "Sitekit\\Shop\\Controller\\ShopAdminController",
+                            "Sitekit\\Shop\\Controller\\ShopSettingsController",
+                            "Sitekit\\Shop\\Controller\\ProductApiController",
+                            "Sitekit\\Shop\\Controller\\CategoryApiController",
+                            "Sitekit\\Shop\\Controller\\CartApiController",
+                            "Sitekit\\Shop\\Controller\\CheckoutController",
+                            "Sitekit\\Shop\\Controller\\OrderApiController",
+                            "Sitekit\\Shop\\Controller\\PaymentAdminController",
+                            "Sitekit\\Shop\\Controller\\PaymentSiteController",
+                            "Sitekit\\Shop\\Controller\\PaymentWebhookController",
+                            "Sitekit\\Shop\\Controller\\OrderAdminController",
+                            "Sitekit\\Shop\\Controller\\OrderAdminApiController",
+                            "Sitekit\\Shop\\Controller\\InventoryAdminController",
+                            "Sitekit\\Shop\\Controller\\InventoryAdminApiController",
+                            "Sitekit\\Shop\\Controller\\ReportController",
+                            "Sitekit\\Shop\\Controller\\ReviewAdminController",
+                            "Sitekit\\Shop\\Controller\\ReviewAdminApiController",
+                            "Sitekit\\Shop\\Controller\\InvoiceAdminController",
+                            "Sitekit\\Shop\\Controller\\InvoiceAdminApiController",
+                            "Sitekit\\Shop\\Controller\\AfterSaleAdminController",
+                            "Sitekit\\Shop\\Controller\\AfterSaleAdminApiController",
+                            "Sitekit\\Shop\\Controller\\DashboardApiController",
+                            "Sitekit\\Shop\\Controller\\TestPaymentController",
+                            "Sitekit\\Shop\\UserCenter\\MyOrdersController",
+                            "Sitekit\\Shop\\UserCenter\\MyAfterSalesController"
+                        ]
+                    },
+                    "cli.command/1": {
+                        "commands": [
+                            "Sitekit\\Shop\\Commands\\CancelExpiredOrdersCommand",
+                            "Sitekit\\Shop\\Commands\\ResetDailyStockCommand"
+                        ]
+                    },
+                    "notify.channel/1": {
+                        "notifications": [
+                            "Sitekit\\Shop\\Notification\\NewOrderType",
+                            "Sitekit\\Shop\\Notification\\OrderPaidType",
+                            "Sitekit\\Shop\\Notification\\OrderShippedType",
+                            "Sitekit\\Shop\\Notification\\OrderRefundedType",
+                            "Sitekit\\Shop\\Notification\\ReviewCreatedType",
+                            "Sitekit\\Shop\\Notification\\ReviewModeratedType",
+                            "Sitekit\\Shop\\Notification\\ReviewRepliedType",
+                            "Sitekit\\Shop\\Notification\\InvoiceCreatedType",
+                            "Sitekit\\Shop\\Notification\\InvoiceIssuedType",
+                            "Sitekit\\Shop\\Notification\\InvoiceRejectedType",
+                            "Sitekit\\Shop\\Notification\\AfterSaleCreatedType",
+                            "Sitekit\\Shop\\Notification\\AfterSaleRepliedType",
+                            "Sitekit\\Shop\\Notification\\AfterSaleUpdatedType"
+                        ]
+                    },
+                    "auth.ability/1": {
+                        "abilities": {
+                            "shop.products.manage": {
+                                "title": "sitekit-shop.admin.permissions.manage_products",
+                                "description": "sitekit-shop.admin.permissions.manage_products_description",
+                                "trusted": true,
+                                "group": "Shop"
+                            },
+                            "shop.categories.manage": {
+                                "title": "sitekit-shop.admin.permissions.manage_categories",
+                                "description": "sitekit-shop.admin.permissions.manage_categories_description",
+                                "trusted": true,
+                                "group": "Shop"
+                            },
+                            "shop.orders.manage": {
+                                "title": "sitekit-shop.admin.permissions.manage_orders",
+                                "description": "sitekit-shop.admin.permissions.manage_orders_description",
+                                "trusted": true,
+                                "group": "Shop"
+                            },
+                            "shop.reports.export": {
+                                "title": "sitekit-shop.admin.permissions.export_reports",
+                                "description": "sitekit-shop.admin.permissions.export_reports_description",
+                                "trusted": true,
+                                "group": "Shop"
+                            },
+                            "shop.reviews.manage": {
+                                "title": "sitekit-shop.admin.permissions.manage_reviews",
+                                "description": "sitekit-shop.admin.permissions.manage_reviews_description",
+                                "trusted": true,
+                                "group": "Shop"
+                            },
+                            "shop.invoices.manage": {
+                                "title": "sitekit-shop.admin.permissions.manage_invoices",
+                                "description": "sitekit-shop.admin.permissions.manage_invoices_description",
+                                "trusted": true,
+                                "group": "Shop"
+                            },
+                            "shop.after-sales.manage": {
+                                "title": "sitekit-shop.admin.permissions.manage_after_sales",
+                                "description": "sitekit-shop.admin.permissions.manage_after_sales_description",
+                                "trusted": true,
+                                "group": "Shop"
+                            }
+                        },
+                        "userCenter": [
+                            "Sitekit\\Shop\\UserCenter\\MyOrdersSection",
+                            "Sitekit\\Shop\\UserCenter\\MyAfterSalesSection"
+                        ]
+                    },
+                    "ui.menu/1": {
+                        "items": {
+                            "shop": {
+                                "label": "sitekit-shop.lib.shop",
+                                "icon": "shop:icon.svg",
+                                "url": "admin/shop/product",
+                                "active": "shop/admin*",
+                                "access": {
+                                    "any": [
+                                        "shop.products.manage",
+                                        "shop.categories.manage",
+                                        "shop.orders.manage",
+                                        "shop.reviews.manage",
+                                        "shop.invoices.manage",
+                                        "shop.after-sales.manage"
+                                    ]
+                                },
+                                "priority": 110
+                            },
+                            "shop: products": {
+                                "label": "sitekit-shop.lib.products",
+                                "parent": "shop",
+                                "url": "admin/shop/product",
+                                "active": "shop/admin/product*",
+                                "access": "shop.products.manage"
+                            },
+                            "shop: categories": {
+                                "label": "sitekit-shop.lib.product_categories",
+                                "parent": "shop",
+                                "url": "admin/shop/category",
+                                "active": "shop/admin/category*",
+                                "access": "shop.categories.manage"
+                            },
+                            "shop: orders": {
+                                "label": "sitekit-shop.lib.orders",
+                                "parent": "shop",
+                                "url": "admin/shop/order",
+                                "active": "shop/order-admin*",
+                                "access": "shop.orders.manage",
+                                "priority": 1
+                            },
+                            "shop: inventory": {
+                                "label": "sitekit-shop.lib.inventory",
+                                "parent": "shop",
+                                "url": "admin/shop/inventory",
+                                "active": "shop/inventory-admin*",
+                                "access": "shop.products.manage",
+                                "priority": 2
+                            },
+                            "shop: reports": {
+                                "label": "sitekit-shop.lib.reports",
+                                "parent": "shop",
+                                "url": "admin/shop/report",
+                                "active": "shop/report*",
+                                "access": "shop.reports.export",
+                                "priority": 3
+                            },
+                            "shop: reviews": {
+                                "label": "sitekit-shop.lib.reviews",
+                                "parent": "shop",
+                                "url": "admin/shop/review",
+                                "active": "shop/review-admin*",
+                                "access": "shop.reviews.manage",
+                                "priority": 4
+                            },
+                            "shop: invoices": {
+                                "label": "sitekit-shop.lib.invoices",
+                                "parent": "shop",
+                                "url": "admin/shop/invoice",
+                                "active": "shop/invoice-admin*",
+                                "access": "shop.invoices.manage",
+                                "priority": 5
+                            },
+                            "shop: after_sales": {
+                                "label": "sitekit-shop.lib.after_sales",
+                                "parent": "shop",
+                                "url": "admin/shop/after-sale",
+                                "active": "shop/after-sale-admin*",
+                                "access": "shop.after-sales.manage",
+                                "priority": 6
+                            },
+                            "shop: settings": {
+                                "label": "sitekit-shop.lib.settings",
+                                "parent": "shop",
+                                "url": "admin/shop/settings",
+                                "active": "shop/admin/settings*",
+                                "access": "shop.products.manage",
+                                "priority": 7
+                            }
+                        }
+                    },
+                    "settings/1": {
+                        "defaults": {
+                            "currency": "CNY",
+                            "store": {
+                                "name": "",
+                                "phone": "",
+                                "email": ""
+                            },
+                            "product": {
+                                "per_page": 12,
+                                "profile": "general"
+                            },
+                            "cart": {
+                                "session_key": "shop_cart",
+                                "max_quantity": 99
+                            },
+                            "checkout": {
+                                "require_login": true,
+                                "shipping_fee": 0,
+                                "free_shipping_threshold": 0,
+                                "payment_timeout": 30,
+                                "payment_methods": ["online", "bank_transfer", "wechat_transfer", "cod"],
+                                "delivery_methods": ["shipping", "local_delivery"]
+                            },
+                            "payment": {
+                                "online": {
+                                    "enabled": true,
+                                    "provider": "alipay",
+                                    "alipay": {
+                                        "app_id": "",
+                                        "private_key": "",
+                                        "public_key": "",
+                                        "gateway": "https://openapi.alipay.com/gateway.do",
+                                        "notify_url": "",
+                                        "return_url": "",
+                                        "timeout_express": "30m"
+                                    },
+                                    "test": {
+                                        "enabled": false
+                                    }
+                                },
+                                "manual": {
+                                    "bank": {
+                                        "account_name": "",
+                                        "bank_name": "",
+                                        "account_no": ""
+                                    },
+                                    "wechat": {
+                                        "account": ""
+                                    },
+                                    "instructions": ""
+                                }
+                            },
+                            "profile": {
+                                "weight_pricing": true,
+                                "daily_stock": true,
+                                "delivery_slots": true,
+                                "weight_adjustment": true,
+                                "cold_chain_note": true
+                            },
+                            "notifications": {
+                                "admin_new_order": true,
+                                "customer_paid": true,
+                                "customer_shipped": true,
+                                "customer_refunded": true,
+                                "admin_new_review": true,
+                                "customer_review_moderated": true,
+                                "customer_review_replied": true,
+                                "admin_new_invoice": true,
+                                "customer_invoice_issued": true,
+                                "customer_invoice_rejected": true,
+                                "admin_new_after_sale": true,
+                                "customer_after_sale_replied": true,
+                                "admin_after_sale_replied": true,
+                                "customer_after_sale_updated": true
+                            },
+                            "review": {
+                                "pending": true
+                            },
+                            "after_sale": {
+                                "apply_days": 30
+                            }
+                        }
+                    },
+                    "event.listener/1": {
+                        "listeners": {
+                            "boot": [["Sitekit\\Shop\\Hook\\Boot", "boot", 0]]
+                        }
+                    }
+                },
+                "require": {}
+            }
+        }
+    },
+    "archive": {
+        "exclude": ["node_modules", "js/node_modules"]
+    }
+}
